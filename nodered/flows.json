@@ -1,0 +1,383 @@
+[
+    {
+        "id": "6cd8b9b5b565beed",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2457356abc276c9b",
+        "type": "mqtt in",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "topic": "wallcheck/data",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "163fef95472905f3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 160,
+        "wires": [
+            [
+                "d0747df953318815"
+            ]
+        ]
+    },
+    {
+        "id": "d0747df953318815",
+        "type": "function",
+        "z": "6cd8b9b5b565beed",
+        "name": "function 1",
+        "func": "const d = (typeof msg.payload === \"string\") ? JSON.parse(msg.payload) : msg.payload;\n\nreturn [\n    { payload: Number(d.tilt ?? 0) },\n    { payload: Number(d.distance_cm ?? 0) },\n    { payload: Number(d.servo ?? 90) }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 160,
+        "wires": [
+            [
+                "305edb112be88414"
+            ],
+            [
+                "305c93a021613a2b"
+            ],
+            [
+                "aa43e0f51ba8b4ad"
+            ]
+        ]
+    },
+    {
+        "id": "7e89ea2905a4fd26",
+        "type": "mqtt out",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "topic": "wallcheck/cmd/start",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3fee7c08b6d19d99",
+        "x": 650,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "305edb112be88414",
+        "type": "ui_gauge",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "group": "cb8b2963a68340d5",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Tilt (degree)",
+        "label": "units",
+        "format": "{{msg.payload}}",
+        "min": "-45",
+        "max": "45",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 950,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "305c93a021613a2b",
+        "type": "ui_gauge",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "group": "cb8b2963a68340d5",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Gap (cm)",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 960,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "aa43e0f51ba8b4ad",
+        "type": "ui_gauge",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "group": "cb8b2963a68340d5",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Servo (degree)",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "180",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 940,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "7fde9f06a835f35d",
+        "type": "ui_button",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "group": "cb8b2963a68340d5",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Run Wall Check",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "start",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 260,
+        "y": 300,
+        "wires": [
+            [
+                "7e89ea2905a4fd26"
+            ]
+        ]
+    },
+    {
+        "id": "ddae55ce9c8d4491",
+        "type": "mqtt in",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "topic": "wallcheck/result",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "3fee7c08b6d19d99",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 240,
+        "y": 440,
+        "wires": [
+            [
+                "4a637800bda53946"
+            ]
+        ]
+    },
+    {
+        "id": "ba2388560875956f",
+        "type": "ui_text",
+        "z": "6cd8b9b5b565beed",
+        "group": "cb8b2963a68340d5",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Latest Result",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 990,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "83660b95e0a121d5",
+        "type": "ui_text_input",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "label": "Tolerance (+/- deg)",
+        "tooltip": "",
+        "group": "cb8b2963a68340d5",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "text",
+        "delay": 300,
+        "topic": "topic",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "msg",
+        "x": 230,
+        "y": 600,
+        "wires": [
+            [
+                "45cba7d2d30bbd3d"
+            ]
+        ]
+    },
+    {
+        "id": "45cba7d2d30bbd3d",
+        "type": "mqtt out",
+        "z": "6cd8b9b5b565beed",
+        "name": "",
+        "topic": "wallcheck/cmd/tol",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3fee7c08b6d19d99",
+        "x": 570,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "4a637800bda53946",
+        "type": "function",
+        "z": "6cd8b9b5b565beed",
+        "name": "function 2",
+        "func": "const d = (typeof msg.payload === \"string\") ? JSON.parse(msg.payload) : msg.payload;\nconst res = d.result ?? \"UNKNOWN\";\nconst tilt = Number(d.tilt ?? 0).toFixed(2);\nconst gap = Number(d.distance_cm ?? 0).toFixed(1);\nconst servo = Number(d.servo ?? 90);\nconst tol = Number(d.tolerance ?? 5).toFixed(1);\n\nmsg.payload = `${res} | Tilt: ${tilt}° (tol ±${tol}°) | Gap: ${gap} cm | Servo: ${servo}°`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 440,
+        "wires": [
+            [
+                "ba2388560875956f"
+            ]
+        ]
+    },
+    {
+        "id": "163fef95472905f3",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3fee7c08b6d19d99",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "cb8b2963a68340d5",
+        "type": "ui_group",
+        "name": "Wall Controls",
+        "tab": "5c83e50f538cbdf0",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "5c83e50f538cbdf0",
+        "type": "ui_tab",
+        "name": "Live Telemetry",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "32b65202296a08ef",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
