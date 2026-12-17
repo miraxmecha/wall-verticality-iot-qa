@@ -1,0 +1,11 @@
+# Wokwi Library List
+# See https://docs.wokwi.com/guides/libraries
+
+PubSubClient
+ESP32Servo
+Adafruit SSD1306
+Adafruit GFX Library
+Adafruit MPU6050
+ArduinoJson
+Adafruit BusIO
+Adafruit Unified Sensor
