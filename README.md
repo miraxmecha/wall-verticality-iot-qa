@@ -83,4 +83,5 @@ An embedded mechatronics and IoT prototype built on the **ESP32** that estimates
 
 ![Node-RED Flow](nodered-flow.png)
 
-![Node-RED Dashboard](nodered-dashboard.png)
+![Node-RED Dashboard](assets/nodered-dashboard.png)
+
