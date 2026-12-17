@@ -11,9 +11,9 @@
 #include <stdio.h>
 #include <string.h>
 
-// -------------------- Wi-Fi & MQTT Config --------------------
+//  Wi-Fi & MQTT Config 
 // For Wokwi simulation, use "Wokwi-GUEST" and ""
-// For real ESP32 hardware with your hotspot, use "vivo Y28s 5G" and "usahaABIDKHALIFAH"
+// For real ESP32 hardware with your personal hotspot and your own password
 const char* WIFI_SSID = "Wokwi-GUEST";
 const char* WIFI_PASS = "";
 
@@ -25,7 +25,7 @@ const char* TOPIC_RESULT = "wallcheck/result";
 const char* TOPIC_CMD_START = "wallcheck/cmd/start";
 const char* TOPIC_CMD_TOL = "wallcheck/cmd/tol";
 
-// -------------------- Hardware Pins --------------------
+
 #define SDA_PIN 21
 #define SCL_PIN 22
 #define SERVO_PIN 18
@@ -33,7 +33,7 @@ const char* TOPIC_CMD_TOL = "wallcheck/cmd/tol";
 #define BUTTON_PIN 27
 #define POT_PIN 34
 
-// -------------------- OLED & Sensor Objects --------------------
+
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 #define OLED_ADDR 0x3C
@@ -45,7 +45,7 @@ Servo wallServo;
 WiFiClient espClient;
 PubSubClient mqttClient(espClient);
 
-// -------------------- Control & Telemetry State --------------------
+
 float fusedTiltDeg = 0.0f;
 float distanceCm = 0.0f;
 float toleranceDeg = 5.0f;
@@ -58,13 +58,13 @@ bool mpuOk = false;
 bool wifiConnectLogged = false;
 bool wifiBeginCalled = false;
 
-// Debounce & single-shot trigger state
+
 bool lastButtonState = HIGH;
 unsigned long lastButtonDebounceMs = 0;
 const unsigned long DEBOUNCE_MS = 60;
 bool checkRequested = false;
 
-// Timing intervals
+
 unsigned long lastLoopMs = 0;
 unsigned long lastTelemetryMs = 0;
 unsigned long lastWifiAttemptMs = 0;
@@ -73,7 +73,7 @@ const unsigned long TELEMETRY_INTERVAL_MS = 1000;
 const unsigned long WIFI_RETRY_INTERVAL_MS = 20000;
 const unsigned long MQTT_RETRY_INTERVAL_MS = 3000;
 
-// -------------------- Helpers --------------------
+
 float clampFloat(float val, float minVal, float maxVal) {
   if (val < minVal) return minVal;
   if (val > maxVal) return maxVal;
