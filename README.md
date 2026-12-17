@@ -31,3 +31,47 @@ An embedded mechatronics and IoT prototype built on the **ESP32** that estimates
     "tolerance": 5.0,
     "seq": 1
   }
+
+wallcheck/result (Published on runWallCheck()):
+{
+  "tilt": 0.00,
+  "distance_cm": 0.0,
+  "servo": 90,
+  "tolerance": 5.0,
+  "seq": 2,
+  "result": "PASS"
+}
+
+-wallcheck/cmd/start (Subscribed command): Any message on this topic sets checkRequested = true to run runWallCheck().
+
+-wallcheck/cmd/tol (Subscribed command): Accepts a plain number or JSON ({"tolerance": ...} or {"tol": ...}) and updates toleranceDeg if finite and within 0.5° to 45.0°.
+How to Get Started
+Install Required Arduino Libraries:
+
+WiFi (ESP32 core), PubSubClient, Wire, Adafruit GFX Library, Adafruit SSD1306, Adafruit MPU6050, Adafruit Unified Sensor, ESP32Servo, and ArduinoJson.
+
+Configure Network Settings:
+
+For Wokwi simulation, keep WIFI_SSID = "Wokwi-GUEST" and WIFI_PASS = "".
+
+For physical ESP32 hardware, replace WIFI_SSID and WIFI_PASS with your own network credentials (avoid committing real passwords to GitHub).
+
+Compile & Run:
+
+Upload sketch.ino to your ESP32 or start the Wokwi simulation, open the Serial Monitor at 115200 baud, and verify Wi-Fi and MQTT connection messages.
+
+Connect Node-RED:
+
+Subscribe/publish to the wallcheck/* topics on broker.hivemq.com:1883 to view live gauges/results and send start or tolerance commands.
+
+Getting Help & Troubleshooting
+Check Serial Monitor (115200 baud): Look for "SSD1306 init failed", "MPU6050 init failed", MQTT connection status codes (rc=...), publish failure logs, or "Rejected out-of-range tolerance via MQTT" when a value outside 0.5–45.0 is sent.
+
+Avoid Hardcoding Secrets: Use placeholders or local environment/config handling for Wi-Fi passwords and consider TLS + authenticated/signed MQTT messages for real-world deployments.
+
+Open an Issue: If you run into setup or hardware wiring issues in this repository, open a GitHub Issue with your Serial Monitor output and hardware setup.
+
+Maintainers & Contributing
+Maintainer: Intan Nur Syamira binti Shuharmizi (Mechatronics Engineering undergraduate project).
+
+Contributions: Suggestions, bug reports, hardware test notes, and pull requests for sensor calibration, dashboard flows, or documentation improvements are welcome.
