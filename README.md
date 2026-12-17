@@ -77,11 +77,11 @@ An embedded mechatronics and IoT prototype built on the **ESP32** that estimates
 
 ## Screenshots
 
-![Wokwi Circuit](wokwi-circuit.png)
+![Wokwi Circuit](assets/wokwi_circuit.png)
 
-![OLED Status](oled_status.png)
+![OLED Status](assets/oled_status.png)
 
-![Node-RED Flow](nodered-flow.png)
+![Node-RED Flow](assets/nodered-flow.png)
 
 ![Node-RED Dashboard](assets/nodered-dashboard.png)
 
