@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "author": "Syamira",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": -25.58,
+      "left": -142.52,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 108.74,
+      "left": -182.17,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 159.4,
+      "left": 164.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 294.2,
+      "left": -38.4,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 225.9,
+      "left": -165.9,
+      "rotate": 270,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -10.9, "left": -259.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "h47.16", "v-10.12" ] ],
+    [ "imu1:GND", "esp:GND.1", "#8f4814", [ "h37.56", "v-0.52", "h28.8", "v124.8" ] ],
+    [ "imu1:SDA", "esp:21", "cyan", [ "h66.36", "v-19.72", "h134.4", "v86.4", "h-9.6" ] ],
+    [ "imu1:SCL", "esp:22", "yellow", [ "h47.16", "v-19.72", "h144", "v48" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-28.8", "h76.95", "v-48" ] ],
+    [ "oled1:GND", "esp:GND.1", "#8f4814", [ "v-19.2", "h124.8", "v9.6" ] ],
+    [ "oled1:SDA", "esp:21", "cyan", [ "v-9.6", "h76.87", "v124.8", "h163.2", "v-153.6" ] ],
+    [ "oled1:SCL", "esp:22", "yellow", [ "v-9.6", "h77.1", "v115.2", "h182.4", "v-172.8" ] ],
+    [ "servo1:PWM", "esp:18", "orange", [ "v0" ] ],
+    [
+      "servo1:V+",
+      "esp:5V",
+      "red",
+      [ "v-19.2", "h-86.5", "v124.8", "h-182.4", "v-38.4", "h9.6" ]
+    ],
+    [ "servo1:GND", "esp:GND.3", "#8f4814", [ "v-48" ] ],
+    [ "bz1:2", "esp:25", "blue", [ "h57.6", "v-162.8" ] ],
+    [ "bz1:1", "esp:GND.1", "#8f4814", [ "h19.2", "v-124.8", "h57.6" ] ],
+    [ "btn1:1.r", "esp:27", "red", [ "v-48", "h-86.2", "v-134.4" ] ],
+    [ "btn1:2.l", "esp:GND.1", "#8f4814", [ "h-19.2", "v-47.8", "h48", "v-57.6" ] ],
+    [ "pot1:GND", "esp:GND.1", "#8f4814", [ "v28.8", "h163.2", "v67.2" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v19.2", "h191.2", "v-48" ] ],
+    [ "pot1:SIG", "esp:34", "magenta", [ "v9.6", "h-0.4" ] ]
+  ],
+  "dependencies": {}
+}
