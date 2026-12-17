@@ -74,3 +74,13 @@ An embedded mechatronics and IoT prototype built on the **ESP32** that estimates
 
 - **Maintainer:** Intan Nur Syamira binti Shuharmizi (Mechatronics Engineering undergraduate project).
 - **Contributions:** Suggestions, bug reports, hardware test notes, and pull requests for sensor calibration, dashboard flows, or documentation improvements are welcome.
+
+## Screenshots
+
+![Wokwi Circuit](wokwi-circuit.png)
+
+![OLED Status](oled_status.png)
+
+![Node-RED Flow](nodered-flow.png)
+
+![Node-RED Dashboard](nodered-dashboard.png)
